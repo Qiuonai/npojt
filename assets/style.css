@@ -171,6 +171,8 @@ figure.fig,figure.ph,figure.ph2{margin:30px 0;position:relative}
 figure.fig img,figure.ph img,figure.ph2 img{border-radius:var(--r);box-shadow:var(--shadow);width:100%}
 figure figcaption, .cap{font-size:.82rem;color:var(--muted);margin-top:10px}
 figure.ph2 img{aspect-ratio:16/9;object-fit:cover}
+/* small centred figure — portraits that should not run full width */
+.fig-sm{max-width:440px;margin-left:auto;margin-right:auto}
 
 /* ---------- quote ---------- */
 .quote{position:relative;max-width:820px;margin:clamp(30px,5vw,56px) auto;padding:clamp(26px,4vw,46px) clamp(24px,4vw,58px);background:var(--card);border-radius:26px;border:1px dashed var(--line-strong);box-shadow:var(--shadow);overflow:hidden}
@@ -189,7 +191,7 @@ figure.ph2 img{aspect-ratio:16/9;object-fit:cover}
 .tl b{color:var(--green)}
 ul.ck{list-style:none;padding-left:0;margin:14px 0}
 ul.ck li{padding-left:26px;position:relative;margin-bottom:9px}
-ul.ck li::before{content:'\u2726';position:absolute;left:0;top:1px;color:var(--gold)}
+ul.ck li::before{content:'\2726';position:absolute;left:0;top:1px;color:var(--gold)}
 .program-cta{background:var(--sage-soft);border:1px dashed var(--line-strong);border-radius:var(--r);padding:20px 24px;margin-top:30px;max-width:760px}
 .impact-note{background:var(--gold-soft);border-radius:var(--r-sm);padding:14px 18px;font-size:.92rem;margin:20px 0}
 .policy-meta{font:600 .8rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
@@ -293,11 +295,25 @@ ul.ck li::before{content:'\u2726';position:absolute;left:0;top:1px;color:var(--g
 @media (max-width:820px){
   .hero-in{grid-template-columns:1fr;padding-top:36px}
   .hero-illu{max-width:520px;margin:0 auto}
-  .main-nav{position:fixed;inset:76px 0 auto 0;background:var(--paper);flex-direction:column;padding:18px clamp(18px,4vw,36px) 26px;gap:4px;border-bottom:1px dashed var(--line-strong);box-shadow:var(--shadow);transform:translateY(-130%);transition:transform .3s ease;z-index:40}
+  /* compact header — keep the lockup on one line, never let the wordmark wrap */
+  .header-in{min-height:64px;gap:10px}
+  .brand{gap:9px;min-width:0}
+  .brand img{height:40px}
+  .brand .wm{line-height:1.02}
+  .brand .wm .l1{font-size:.94rem;white-space:nowrap;letter-spacing:0}
+  .brand .wm .l2{font-size:.56rem;letter-spacing:.2em;margin-top:2px;white-space:nowrap}
+  .header-cta{padding:8px 15px!important;font-size:.86rem!important;box-shadow:0 4px 12px rgba(227,166,42,.35)}
+  .nav-burger{display:grid;place-items:center;width:40px;height:40px;flex:none}
+  .main-nav{position:fixed;inset:64px 0 auto 0;background:var(--paper);flex-direction:column;padding:18px clamp(18px,4vw,36px) 26px;gap:4px;border-bottom:1px dashed var(--line-strong);box-shadow:var(--shadow);transform:translateY(-130%);transition:transform .3s ease;z-index:40}
   .main-nav.open{transform:none}
   .main-nav a{padding:13px 16px;font-size:1.02rem}
-  .nav-burger{display:grid;place-items:center}
   .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  /* very narrow screens: the fixed bottom bar already offers Donate */
+  .header-cta{display:none}
+  .brand .wm .l1{font-size:.88rem}
+  .brand img{height:36px}
 }
 @media (max-width:640px){
   body{font-size:16px}
